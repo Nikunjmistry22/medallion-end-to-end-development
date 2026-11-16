@@ -1,20 +1,29 @@
-# Checkpoint 1 learning workflow: fetch a small API sample and keep it as a
-# temporary workflow artifact. Later replaced by dev.yml / scheduled-pipeline.yml.
+# Learning workflow: fetch a small sample from any configured source and keep it
+# as a temporary workflow artifact. Later replaced by dev.yml / scheduled-pipeline.yml.
 name: Fetch API sample
 
 on:
   workflow_dispatch:            # "Run workflow" button in the Actions tab
     inputs:
+      source:
+        description: "Which source config to use (config/sources/<name>.yaml)"
+        type: choice
+        options:
+          - nyc_311
+          - nyc_311_historical
+        default: nyc_311
       limit:
-        description: "How many records to fetch (1-1000)"
+        description: "How many records to fetch"
         type: number
         default: 10
   schedule:
     - cron: "23 4 * * *"        # every day at 04:23 UTC (after the ~02:37 UTC source load)
   push:
     branches: [main]
-    paths:                      # only run when these files change
-      - "src/ingestion/fetch_sample.py"
+    paths:                      # only run when pipeline code or config changes
+      - "src/**"
+      - "config/**"
+      - "pyproject.toml"
       - ".github/workflows/fetch-sample.yml"
 
 permissions:
@@ -25,8 +34,9 @@ concurrency:
   cancel-in-progress: false     # never kill a run halfway; queue the next one instead
 
 env:
-  SOURCE_URL: https://data.cityofnewyork.us/resource/erm2-nwe9.json
-  SAMPLE_LIMIT: ${{ inputs.limit || 10 }}   # schedule/push runs have no inputs, so use 10
+  PIPELINE_ENV: dev
+  SOURCE: ${{ inputs.source || 'nyc_311' }}   # schedule/push runs have no inputs
+  SAMPLE_LIMIT: ${{ inputs.limit || 10 }}
 
 jobs:
   fetch:
@@ -42,29 +52,37 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: pip                          # reuse downloaded packages between runs
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the pipeline package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip list
 
       - name: Show run context
         run: |
           echo "Event:   $GITHUB_EVENT_NAME"
           echo "Branch:  $GITHUB_REF_NAME"
           echo "Commit:  $GITHUB_SHA"
+          echo "Env:     $PIPELINE_ENV   Source: $SOURCE   Limit: $SAMPLE_LIMIT"
           echo "Runner:  $RUNNER_OS $(uname -m), $(nproc) CPUs"
           python --version
 
       - name: Fetch sample from API
         env:
-          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}   # empty until we add the secret
-          LOG_LEVEL: INFO
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
         run: |
-          python src/ingestion/fetch_sample.py \
-            --base-url "$SOURCE_URL" \
-            --limit "$SAMPLE_LIMIT" \
-            --output-dir output
+          python -m medallion.ingestion.fetch_sample \
+            --env "$PIPELINE_ENV" \
+            --source "$SOURCE" \
+            --limit "$SAMPLE_LIMIT"
 
       - name: Upload sample as workflow artifact
         uses: actions/upload-artifact@v7
         with:
-          name: api-sample-${{ github.run_id }}-${{ github.run_attempt }}
+          name: sample-${{ env.SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: output/
           if-no-files-found: error
           retention-days: 7

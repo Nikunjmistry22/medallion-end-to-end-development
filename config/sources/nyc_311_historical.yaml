@@ -1,0 +1,17 @@
+# Same API type, different behaviour: a frozen historical dataset.
+# Metadata says "Update Frequency: Historical data", so there is no
+# meaningful watermark and we only ever take full snapshots.
+name: nyc_311_historical
+description: NYC 311 Service Requests from 2010 to 2019 (historical, not updated)
+type: socrata
+base_url: https://data.cityofnewyork.us/resource/76ig-c548.json
+primary_key:
+  - unique_key
+include_system_fields: true
+auth:
+  app_token_env: SOCRATA_APP_TOKEN
+extraction:
+  mode: snapshot
+  order_by:
+    - ":id"
+  page_size: 1000

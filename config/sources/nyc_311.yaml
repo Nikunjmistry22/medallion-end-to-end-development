@@ -1,0 +1,19 @@
+# Source definition: WHAT to extract and HOW the source behaves.
+# It is the same in every environment. Facts verified in Stage 1
+# (see claude/stage1_api_findings.md in the project).
+name: nyc_311
+description: NYC 311 Service Requests from 2020 to Present (updated daily)
+type: socrata
+base_url: https://data.cityofnewyork.us/resource/erm2-nwe9.json
+primary_key:
+  - unique_key
+include_system_fields: true      # adds :id, :created_at, :updated_at
+auth:
+  app_token_env: SOCRATA_APP_TOKEN   # NAME of the env variable, never the value
+extraction:
+  mode: incremental
+  watermark_column: ":updated_at"
+  order_by:                      # watermark first, unique tie-breaker last
+    - ":updated_at"
+    - ":id"
+  page_size: 1000

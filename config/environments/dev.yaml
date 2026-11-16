@@ -1,0 +1,8 @@
+# Environment settings: WHERE and HOW MUCH. No credentials here, ever.
+environment: dev
+log_level: DEBUG
+enabled_sources:
+  - nyc_311
+  - nyc_311_historical
+max_records_per_run: 1000      # safety cap for this environment
+storage_mode: artifact         # dev never writes to durable storage
