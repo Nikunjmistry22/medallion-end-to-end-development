@@ -1,0 +1,27 @@
+# ---- secrets: never commit ----------------------------------------------------
+.env
+*.p8
+*.pem
+
+# ---- python / tooling ---------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+
+# ---- lake ----------------------------------------------------------------------
+# COMMITTED (GitHub is the raw storage for now): raw/, alerts/, checkpoints/, deadletter/
+# LOCAL ONLY (derived, rebuilt anytime): silver Parquet, silver schema registry, quarantine
+envs/*/lake/data-lake/silver/
+envs/*/lake/data-lake/_schemas/
+envs/*/lake/data-lake/quarantine/
+envs/*/lake/data-lake/checkpoints/silver/
+envs/*/lake/**/*.tmp
+envs/*/warehouse/
+*.duckdb
+*.duckdb.wal
+
+# ---- dbt -------------------------------------------------------------------------
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml

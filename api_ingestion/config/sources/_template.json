@@ -1,0 +1,48 @@
+{
+  "_doc": [
+    "SOURCE TEMPLATE - onboarding a new API = copy this file to config/sources/<name>.json,",
+    "copy config/schemas/_template.schema.json to config/schemas/<name>.schema.json, fill both in, run:",
+    "    python api_ingestion\\run_pipeline.py --env dev --source <name>",
+    "No Python changes needed. A source says WHAT is ingested; config/env/ says WHERE.",
+    "Anything left out falls back to the defaults in config_loader.py (retry, failure_handling, silver).",
+    "Headers may use ${ENV:VAR} for API keys/tokens. Keys starting with _ are ignored."
+  ],
+
+  "source_name": "<name - lowercase, used in folder paths and alert names>",
+  "enabled": true,
+
+  "api": {
+    "base_url": "https://api.example.com/v1/things",
+    "headers": {
+      "_example_Authorization": "Bearer ${ENV:THINGS_API_TOKEN}"
+    },
+    "timeout_sec": 20,
+    "pagination": {
+      "_doc": "type 'offset' -> ?<limit_param>=N&<offset_param>=K   |   type 'page' -> ?<limit_param>=N&<page_param>=P (first page = page_start)",
+      "type": "offset",
+      "page_size": 100,
+      "limit_param": "limit",
+      "offset_param": "skip",
+      "page_param": "page",
+      "page_start": 1,
+      "max_pages": 1000
+    },
+    "records_key": "<key in the JSON response that holds the list of records>",
+    "total_key": "<key holding the total record count, or null if the API has none>"
+  },
+
+  "silver": {
+    "schema_file": "config/schemas/<name>.schema.json",
+    "max_reject_pct": 5
+  },
+
+  "scd2": {
+    "_doc": "Optional history table. Set enabled false if you only need the current snapshot.",
+    "enabled": true,
+    "table": "dim_<thing>",
+    "source_table": "<root table name from the schema file>",
+    "business_key": "<root table business key column>",
+    "surrogate_key": "<thing>_sk",
+    "tracked_columns": ["<columns whose change should create a NEW version>"]
+  }
+}

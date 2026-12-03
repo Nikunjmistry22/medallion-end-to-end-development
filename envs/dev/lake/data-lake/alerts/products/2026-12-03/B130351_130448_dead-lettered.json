@@ -1,0 +1,18 @@
+{
+  "source": "products",
+  "batch_id": "B130351",
+  "level": "DEAD-LETTERED",
+  "failure_count": 1,
+  "title": "[INGEST DEAD-LETTERED] products B130351: fetch page=3 - simulated failure (--fail-pages)",
+  "note": "Gave up after 3 runs. Batch has NO manifest and will not be retried. Failed pages saved to deadletter/products/2026-12-03/B130351_failed_pages.json. Next run starts a new batch. Manual action needed.",
+  "failures": [
+    {
+      "stage": "fetch",
+      "page": 3,
+      "attempts": 4,
+      "error": "simulated failure (--fail-pages)",
+      "at": "2026-12-03T07:34:48+00:00"
+    }
+  ],
+  "created_at": "2026-12-03T07:34:48+00:00"
+}

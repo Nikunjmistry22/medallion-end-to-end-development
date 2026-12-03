@@ -1,0 +1,30 @@
+# No secrets in this file. Key-pair auth: the private key stays in %USERPROFILE%\.snowflake\keys.
+# Account / user / key path always come from environment variables:
+#   local  : put them in .env (see .env.example), then  . .\scripts\load_env.ps1
+#   GitHub : repository secrets (see README)
+de_pipeline:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: DE_DEV_ROLE
+      warehouse: WH_DE_DEV
+      database: DE_DEV
+      schema: STAGING
+      threads: 4
+      query_tag: de_pipeline:dbt:dev
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: DE_PROD_ROLE
+      warehouse: WH_DE_PROD
+      database: DE_PROD
+      schema: STAGING
+      threads: 4
+      query_tag: de_pipeline:dbt:prod

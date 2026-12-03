@@ -1,0 +1,10 @@
+# Default: normalize text line endings
+* text=auto
+
+# Lake files are stored byte-for-byte: manifests hold md5 of the exact bytes,
+# so no CRLF/LF conversion may ever touch them (Windows checkouts included).
+envs/** -text
+
+# Workflow and shell files always LF
+.github/** text eol=lf
+*.sh text eol=lf

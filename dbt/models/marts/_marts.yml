@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Gold. SCD2 product dimension (one row per version)."
+    columns:
+      - name: product_sk
+        description: "surrogate key = dbt_scd_id of the version"
+        data_tests: [unique, not_null]
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: "is_current"}     # exactly one current version per product
+
+  - name: dim_recipe
+    description: "Gold. SCD2 recipe dimension (one row per version)."
+    columns:
+      - name: recipe_sk
+        data_tests: [unique, not_null]
+      - name: recipe_id
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: "is_current"}
+
+  - name: fct_product_reviews
+    description: "Gold. One row per review of the latest batch. PII-safe (masked / hashed / scrubbed)."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [product_id, review_seq]
+    columns:
+      - name: product_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_sk

@@ -1,0 +1,11 @@
+{
+  "source": "products",
+  "batch_id": "B130351",
+  "runs": 3,
+  "raw_prefix": "raw/products/2026-12-03/B130351",
+  "dead_lettered_at": "2026-12-03T07:34:48+00:00",
+  "failed_pages": {},
+  "completed_page_count": 6,
+  "replay_attempts": 2,
+  "resolved_at": "2026-12-03T07:38:11+00:00"
+}

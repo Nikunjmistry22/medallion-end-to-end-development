@@ -1,0 +1,43 @@
+{
+  "_doc": "DEV / sandbox. Local folders, dev PII salt allowed, short retry cooldowns.",
+
+  "env": "dev",
+
+  "lake": {
+    "root": "envs/dev/lake",
+    "bucket": "data-lake"
+  },
+
+  "warehouse": {
+    "engine": "duckdb",
+    "path": "envs/dev/warehouse/dw.duckdb",
+    "silver_schema": "silver",
+    "gold_schema": "gold"
+  },
+
+  "snowflake": {
+    "account": "${ENV:SNOWFLAKE_ACCOUNT}",
+    "user": "${ENV:SNOWFLAKE_USER}",
+    "private_key_file": "${ENV:SNOWFLAKE_PRIVATE_KEY_PATH}",
+    "role": "DE_DEV_ROLE",
+    "warehouse": "WH_DE_DEV",
+    "database": "DE_DEV",
+    "raw_schema": "RAW",
+    "stage": "RAW.LAKE_STAGE"
+  },
+
+  "alerts": {
+    "webhook_env": "DEV_ALERT_WEBHOOK"
+  },
+
+  "pii": {
+    "salt_env": "DEV_PII_SALT",
+    "require_salt": false
+  },
+
+  "overrides": {
+    "failure_handling": {
+      "end_of_run_cooldown_sec": 5
+    }
+  }
+}

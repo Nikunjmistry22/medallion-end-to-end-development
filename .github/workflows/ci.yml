@@ -1,0 +1,57 @@
+# Checks on every pull request / push to main. Needs NO secrets and never touches Snowflake data.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "envs/**"                 # raw data commits do not need a code check
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PIPELINE_ENV: dev
+      # dummy values: dbt parse / config checks never connect
+      SNOWFLAKE_ACCOUNT: ci-dummy
+      SNOWFLAKE_USER: ci-dummy
+      SNOWFLAKE_PRIVATE_KEY_PATH: /tmp/none.p8
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Python compiles
+        run: python -m compileall -q api_ingestion
+
+      - name: Every source config loads in dev
+        working-directory: api_ingestion
+        run: |
+          python - <<'EOF'
+          import config_loader as c
+          for s in c.list_sources(enabled_only=False):
+              cfg = c.load("dev", s)
+              assert cfg["snowflake"], cfg["snowflake_error"]
+              print("ok", s, "->", cfg["base_url"])
+          EOF
+
+      - name: No secrets committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.p8$|\.pem$'; then echo "::error::secret file committed"; exit 1; fi
+          if git grep -nI -E 'BEGIN (RSA |ENCRYPTED )?PRIVATE KEY' -- ':!*.md'; then echo "::error::private key in repo"; exit 1; fi
+
+      - name: dbt parse (models, tests, snapshots compile)
+        working-directory: dbt
+        run: dbt parse --no-partial-parse --show-all-deprecations

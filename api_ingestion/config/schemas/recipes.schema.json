@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "changelog": {"1": "initial - onboarded from template, config only"},
+  "root_table": "recipes",
+  "captured_fields": [],
+  "excluded_fields": [],
+
+  "tables": {
+    "recipes": {
+      "business_key": "recipe_id",
+      "primary_key": ["recipe_id"],
+      "columns": [
+        {"name": "recipe_id",            "type": "int64",   "nullable": false, "source": "id"},
+        {"name": "recipe_name",          "type": "string",  "nullable": false, "source": "name"},
+        {"name": "cuisine",              "type": "string",  "nullable": true,  "source": "cuisine", "transform": "lower"},
+        {"name": "difficulty",           "type": "string",  "nullable": true,  "source": "difficulty", "transform": "lower"},
+        {"name": "prep_time_minutes",    "type": "int32",   "nullable": true,  "source": "prepTimeMinutes", "min": 0},
+        {"name": "cook_time_minutes",    "type": "int32",   "nullable": true,  "source": "cookTimeMinutes", "min": 0},
+        {"name": "servings",             "type": "int32",   "nullable": true,  "source": "servings", "min": 1},
+        {"name": "calories_per_serving", "type": "int32",   "nullable": true,  "source": "caloriesPerServing", "min": 0},
+        {"name": "rating",               "type": "float64", "nullable": true,  "source": "rating", "min": 0, "max": 5},
+        {"name": "review_count",         "type": "int32",   "nullable": true,  "source": "reviewCount", "min": 0},
+        {"name": "user_id",              "type": "int64",   "nullable": true,  "source": "userId"},
+        {"name": "image_url",            "type": "string",  "nullable": true,  "source": "image"},
+        {"name": "_extra",               "type": "string",  "nullable": true}
+      ]
+    },
+    "recipe_ingredients": {
+      "from_array": "ingredients",
+      "parent_key": {"recipe_id": "id"},
+      "seq_column": "ingredient_seq",
+      "scalar_column": "ingredient",
+      "primary_key": ["recipe_id", "ingredient_seq"],
+      "columns": [
+        {"name": "recipe_id",      "type": "int64",  "nullable": false},
+        {"name": "ingredient_seq", "type": "int32",  "nullable": false},
+        {"name": "ingredient",     "type": "string", "nullable": false}
+      ]
+    },
+    "recipe_instructions": {
+      "from_array": "instructions",
+      "parent_key": {"recipe_id": "id"},
+      "seq_column": "step_no",
+      "scalar_column": "instruction",
+      "primary_key": ["recipe_id", "step_no"],
+      "columns": [
+        {"name": "recipe_id",   "type": "int64",  "nullable": false},
+        {"name": "step_no",     "type": "int32",  "nullable": false},
+        {"name": "instruction", "type": "string", "nullable": false}
+      ]
+    },
+    "recipe_tags": {
+      "from_array": "tags",
+      "parent_key": {"recipe_id": "id"},
+      "scalar_column": "tag",
+      "dedupe": true,
+      "primary_key": ["recipe_id", "tag"],
+      "columns": [
+        {"name": "recipe_id", "type": "int64",  "nullable": false},
+        {"name": "tag",       "type": "string", "nullable": false, "transform": "lower"}
+      ]
+    },
+    "recipe_meal_types": {
+      "from_array": "mealType",
+      "parent_key": {"recipe_id": "id"},
+      "scalar_column": "meal_type",
+      "dedupe": true,
+      "primary_key": ["recipe_id", "meal_type"],
+      "columns": [
+        {"name": "recipe_id", "type": "int64",  "nullable": false},
+        {"name": "meal_type", "type": "string", "nullable": false, "transform": "lower"}
+      ]
+    }
+  },
+
+  "lineage_columns": [
+    {"name": "_batch_id",     "type": "string",    "nullable": false},
+    {"name": "_run_date",     "type": "string",    "nullable": false},
+    {"name": "_source_page",  "type": "int32",     "nullable": false},
+    {"name": "_ingested_at",  "type": "timestamp", "nullable": false},
+    {"name": "_processed_at", "type": "timestamp", "nullable": false}
+  ]
+}

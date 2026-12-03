@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_products__products
+    description: "Silver. One row per product per batch (full history of every snapshot). Typed + cleaned."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [_batch_id, product_id]
+    columns:
+      - name: product_id
+        data_tests: [not_null]
+      - name: title
+        data_tests: [not_null]
+      - name: category
+        data_tests: [not_null]
+      - name: sku
+        data_tests: [not_null]
+      - name: price
+        data_tests:
+          - not_null
+          - between: {arguments: {min_value: 0}}
+      - name: discount_pct
+        data_tests:
+          - between: {arguments: {min_value: 0, max_value: 100}}
+      - name: rating
+        data_tests:
+          - between: {arguments: {min_value: 0, max_value: 5}}
+      - name: stock
+        data_tests:
+          - not_null
+          - between: {arguments: {min_value: 0}}
+      - name: minimum_order_quantity
+        data_tests:
+          - between: {arguments: {min_value: 0}}
+      - name: _extra
+        description: "API fields not mapped to a column yet (new fields land here, never lost)."
+        data_tests:
+          - no_unmapped_fields:
+              config: {severity: warn}
+
+  - name: stg_products__reviews
+    description: "Silver. Reviews per product per batch. PII: comment scrubbed, name masked, email hashed."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [_batch_id, product_id, review_seq]
+    columns:
+      - name: product_id
+        data_tests: [not_null]
+      - name: rating
+        data_tests:
+          - not_null
+          - between: {arguments: {min_value: 1, max_value: 5}}
+      - name: reviewer_email_hash
+        description: "salted SHA-256 (STAGING.PII_HASH). The raw email never leaves RAW."
+      - name: reviewer_name_masked
+        description: "first letter of each word + stars"
+
+  - name: stg_products__tags
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [_batch_id, product_id, tag]
+    columns:
+      - name: tag
+        data_tests: [not_null]
+
+  - name: stg_products__images
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [_batch_id, product_id, image_seq]
+    columns:
+      - name: image_url
+        data_tests: [not_null]

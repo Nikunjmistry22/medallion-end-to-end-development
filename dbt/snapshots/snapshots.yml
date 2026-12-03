@@ -1,0 +1,27 @@
+# SCD Type 2 - same rules as api_ingestion/scd2.py:
+#   check_cols    = tracked columns (Type 2: a change closes the old version, opens a new one)
+#   other columns = Type 1 (the mart shows their latest value on every version)
+#   hard_deletes: new_record -> a product missing from the latest batch gets a "deleted" version;
+#                               if it comes back, a new active version starts.
+# Re-running without new data changes nothing (idempotent).
+snapshots:
+  - name: snap_products
+    relation: ref('int_products__latest')
+    description: "SCD2 history of products (check strategy on tracked columns)."
+    config:
+      unique_key: product_id
+      strategy: check
+      check_cols: [title, category, brand, sku, price, discount_pct, stock, availability_status,
+                   rating, return_policy, warranty_information, shipping_information,
+                   minimum_order_quantity]
+      hard_deletes: new_record
+
+  - name: snap_recipes
+    relation: ref('int_recipes__latest')
+    description: "SCD2 history of recipes (check strategy on tracked columns)."
+    config:
+      unique_key: recipe_id
+      strategy: check
+      check_cols: [recipe_name, cuisine, difficulty, prep_time_minutes, cook_time_minutes,
+                   servings, calories_per_serving]
+      hard_deletes: new_record

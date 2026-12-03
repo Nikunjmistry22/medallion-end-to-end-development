@@ -1,0 +1,39 @@
+{
+  "_doc": "PROD. Every location and secret comes from environment variables; the run refuses to start if one is missing. PII salt is mandatory.",
+
+  "env": "prod",
+
+  "lake": {
+    "root": "${ENV:PROD_LAKE_ROOT}",
+    "bucket": "data-lake-prod"
+  },
+
+  "warehouse": {
+    "engine": "duckdb",
+    "path": "${ENV:PROD_WAREHOUSE_PATH}",
+    "silver_schema": "silver",
+    "gold_schema": "gold"
+  },
+
+  "snowflake": {
+    "account": "${ENV:SNOWFLAKE_ACCOUNT}",
+    "user": "${ENV:SNOWFLAKE_USER}",
+    "private_key_file": "${ENV:SNOWFLAKE_PRIVATE_KEY_PATH}",
+    "role": "DE_PROD_ROLE",
+    "warehouse": "WH_DE_PROD",
+    "database": "DE_PROD",
+    "raw_schema": "RAW",
+    "stage": "RAW.LAKE_STAGE"
+  },
+
+  "alerts": {
+    "webhook_env": "PROD_ALERT_WEBHOOK"
+  },
+
+  "pii": {
+    "salt_env": "PROD_PII_SALT",
+    "require_salt": true
+  },
+
+  "overrides": {}
+}

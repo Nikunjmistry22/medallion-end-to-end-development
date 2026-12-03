@@ -1,0 +1,18 @@
+{
+  "source": "products",
+  "batch_id": "B130351",
+  "level": "REPLAY-FAILED",
+  "failure_count": 1,
+  "title": "[INGEST REPLAY-FAILED] products B130351: replay page=3 - simulated failure (--fail-pages)",
+  "note": "Replay #1 did not fix all pages; still dead-lettered.",
+  "failures": [
+    {
+      "stage": "replay",
+      "page": 3,
+      "attempts": 4,
+      "error": "simulated failure (--fail-pages)",
+      "at": "2026-12-03T07:38:10+00:00"
+    }
+  ],
+  "created_at": "2026-12-03T07:38:10+00:00"
+}

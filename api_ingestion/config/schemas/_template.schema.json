@@ -1,0 +1,80 @@
+{
+  "_doc": [
+    "SILVER SCHEMA + MAPPING TEMPLATE - copy to config/schemas/<name>.schema.json.",
+    "One API record -> one ROOT table row + rows in CHILD tables (one per array in the record).",
+    "",
+    "Column keys:",
+    "  name       silver column name (snake_case)",
+    "  type       int64 | int32 | float64 | decimal(P,S) | string | bool | timestamp (ISO-8601 -> UTC)",
+    "  nullable   false = row is quarantined when the value is missing",
+    "  min / max  optional range check -> row quarantined when violated",
+    "  source     path in the raw record, dots for nesting: 'id', 'meta.createdAt', 'dimensions.width'",
+    "  transform  optional: lower | upper  (strings are always trimmed, '' -> null)",
+    "  pii        optional: hash (salted HMAC-SHA256) | mask ('J*** D**') | scrub (emails/phones in free text)",
+    "",
+    "Child table keys:",
+    "  from_array     path of the array in the raw record ('reviews', 'tags')",
+    "  parent_key     {child_column: raw path in the PARENT record} - the foreign key",
+    "  seq_column     optional: 1,2,3... position in the array",
+    "  scalar_column  set when the array holds plain values (['a','b']) instead of objects",
+    "  dedupe         optional: drop repeated values (after transform)",
+    "",
+    "Root table needs: business_key + a column named '_extra' (JSON catch-all for new nested fields).",
+    "schema_version: bump it whenever you edit this file - that is how your edit overrides the runtime",
+    "registry. Columns the pipeline auto-added are carried over automatically, never dropped.",
+    "Keys starting with _ are ignored."
+  ],
+
+  "schema_version": 1,
+  "changelog": {"1": "initial"},
+  "root_table": "things",
+  "captured_fields": [],
+  "excluded_fields": [],
+
+  "tables": {
+    "things": {
+      "business_key": "thing_id",
+      "primary_key": ["thing_id"],
+      "columns": [
+        {"name": "thing_id",   "type": "int64",         "nullable": false, "source": "id"},
+        {"name": "thing_name", "type": "string",        "nullable": false, "source": "name"},
+        {"name": "status",     "type": "string",        "nullable": true,  "source": "status", "transform": "lower"},
+        {"name": "amount",     "type": "decimal(12,2)", "nullable": true,  "source": "pricing.amount", "min": 0},
+        {"name": "owner_email_hash", "type": "string",  "nullable": true,  "source": "owner.email", "pii": "hash"},
+        {"name": "created_at", "type": "timestamp",     "nullable": true,  "source": "createdAt"},
+        {"name": "_extra",     "type": "string",        "nullable": true}
+      ]
+    },
+    "thing_items": {
+      "from_array": "items",
+      "parent_key": {"thing_id": "id"},
+      "seq_column": "item_seq",
+      "primary_key": ["thing_id", "item_seq"],
+      "columns": [
+        {"name": "thing_id", "type": "int64",  "nullable": false},
+        {"name": "item_seq", "type": "int32",  "nullable": false},
+        {"name": "item_sku", "type": "string", "nullable": false, "source": "sku"},
+        {"name": "quantity", "type": "int32",  "nullable": true,  "source": "qty", "min": 0}
+      ]
+    },
+    "thing_tags": {
+      "from_array": "tags",
+      "parent_key": {"thing_id": "id"},
+      "scalar_column": "tag",
+      "dedupe": true,
+      "primary_key": ["thing_id", "tag"],
+      "columns": [
+        {"name": "thing_id", "type": "int64",  "nullable": false},
+        {"name": "tag",      "type": "string", "nullable": false, "transform": "lower"}
+      ]
+    }
+  },
+
+  "lineage_columns": [
+    {"name": "_batch_id",     "type": "string",    "nullable": false},
+    {"name": "_run_date",     "type": "string",    "nullable": false},
+    {"name": "_source_page",  "type": "int32",     "nullable": false},
+    {"name": "_ingested_at",  "type": "timestamp", "nullable": false},
+    {"name": "_processed_at", "type": "timestamp", "nullable": false}
+  ]
+}

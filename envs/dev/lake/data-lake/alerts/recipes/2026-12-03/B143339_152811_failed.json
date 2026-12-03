@@ -1,0 +1,18 @@
+{
+  "source": "recipes",
+  "batch_id": "B143339",
+  "level": "FAILED",
+  "failure_count": 1,
+  "title": "[SNOWFLAKE FAILED] recipes B143339: snowflake_load - batch B143339 (2026-12-03): LoadError: pages 6 != manifest 3; records 100 != manifest 50",
+  "note": "1/1 batch(es) failed to load into Snowflake",
+  "failures": [
+    {
+      "stage": "snowflake_load",
+      "page": null,
+      "attempts": null,
+      "error": "batch B143339 (2026-12-03): LoadError: pages 6 != manifest 3; records 100 != manifest 50",
+      "at": "2026-12-03T09:58:11+00:00"
+    }
+  ],
+  "created_at": "2026-12-03T09:58:11+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "source_name": "products",
+  "enabled": true,
+
+  "api": {
+    "base_url": "https://dummyjson.com/products",
+    "headers": {},
+    "timeout_sec": 20,
+    "pagination": {
+      "type": "offset",
+      "page_size": 30,
+      "limit_param": "limit",
+      "offset_param": "skip",
+      "max_pages": 1000
+    },
+    "records_key": "products",
+    "total_key": "total"
+  },
+
+  "silver": {
+    "schema_file": "config/schemas/products.schema.json",
+    "max_reject_pct": 5
+  },
+
+  "scd2": {
+    "enabled": true,
+    "table": "dim_product",
+    "source_table": "products",
+    "business_key": "product_id",
+    "surrogate_key": "product_sk",
+    "tracked_columns": ["title", "category", "brand", "sku", "price", "discount_pct",
+                        "stock", "availability_status", "rating", "return_policy",
+                        "warranty_information", "shipping_information",
+                        "minimum_order_quantity"]
+  }
+}

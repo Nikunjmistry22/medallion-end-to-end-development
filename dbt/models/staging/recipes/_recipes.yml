@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_recipes__recipes
+    description: "Silver. One row per recipe per batch. Typed + cleaned."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [_batch_id, recipe_id]
+    columns:
+      - name: recipe_id
+        data_tests: [not_null]
+      - name: recipe_name
+        data_tests: [not_null]
+      - name: prep_time_minutes
+        data_tests: [{between: {arguments: {min_value: 0}}}]
+      - name: cook_time_minutes
+        data_tests: [{between: {arguments: {min_value: 0}}}]
+      - name: servings
+        data_tests: [{between: {arguments: {min_value: 1}}}]
+      - name: calories_per_serving
+        data_tests: [{between: {arguments: {min_value: 0}}}]
+      - name: rating
+        data_tests: [{between: {arguments: {min_value: 0, max_value: 5}}}]
+      - name: _extra
+        data_tests:
+          - no_unmapped_fields:
+              config: {severity: warn}
+
+  - name: stg_recipes__ingredients
+    data_tests:
+      - unique_combination: {arguments: {columns: [_batch_id, recipe_id, ingredient_seq]}}
+  - name: stg_recipes__instructions
+    data_tests:
+      - unique_combination: {arguments: {columns: [_batch_id, recipe_id, step_no]}}
+  - name: stg_recipes__tags
+    data_tests:
+      - unique_combination: {arguments: {columns: [_batch_id, recipe_id, tag]}}
+  - name: stg_recipes__meal_types
+    data_tests:
+      - unique_combination: {arguments: {columns: [_batch_id, recipe_id, meal_type]}}

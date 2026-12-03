@@ -1,0 +1,34 @@
+{
+  "source_name": "recipes",
+  "enabled": true,
+
+  "api": {
+    "base_url": "https://dummyjson.com/recipes",
+    "headers": {},
+    "timeout_sec": 20,
+    "pagination": {
+      "type": "offset",
+      "page_size": 20,
+      "limit_param": "limit",
+      "offset_param": "skip",
+      "max_pages": 1000
+    },
+    "records_key": "recipes",
+    "total_key": "total"
+  },
+
+  "silver": {
+    "schema_file": "config/schemas/recipes.schema.json",
+    "max_reject_pct": 5
+  },
+
+  "scd2": {
+    "enabled": true,
+    "table": "dim_recipe",
+    "source_table": "recipes",
+    "business_key": "recipe_id",
+    "surrogate_key": "recipe_sk",
+    "tracked_columns": ["recipe_name", "cuisine", "difficulty", "prep_time_minutes",
+                        "cook_time_minutes", "servings", "calories_per_serving"]
+  }
+}

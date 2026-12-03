@@ -1,0 +1,50 @@
+name: de_pipeline
+version: "1.0.0"
+profile: de_pipeline
+
+# Snowflake layers (database = DE_DEV / DE_PROD comes from the target):
+#   RAW        bronze   loaded by api_ingestion/load_snowflake.py (not dbt)
+#   STAGING    silver   typed, cleaned, PII-safe history (one row per record per batch)
+#   SNAPSHOTS  SCD2     dbt snapshots of the latest batch
+#   MARTS      gold     dimensions + facts for analysts
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+clean-targets: ["target", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # API response key that holds the records array, per source (same as config/sources/*.json)
+  records_key:
+    products: products
+    recipes: recipes
+
+on-run-start:
+  - "{{ create_pii_hash_function() }}"
+
+models:
+  de_pipeline:
+    staging:
+      +schema: STAGING
+      +materialized: incremental
+      +incremental_strategy: merge
+      # schema evolution: new columns are added, existing ones are never dropped or retyped
+      +on_schema_change: append_new_columns
+    intermediate:
+      +schema: STAGING
+      +materialized: view
+    marts:
+      +schema: MARTS
+      +materialized: table
+
+snapshots:
+  de_pipeline:
+    +schema: SNAPSHOTS
+
+data_tests:
+  de_pipeline:
+    +severity: error

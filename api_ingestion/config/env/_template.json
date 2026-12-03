@@ -1,0 +1,47 @@
+{
+  "_doc": [
+    "ENVIRONMENT TEMPLATE - copy to <env>.json (e.g. qa.json) and fill in.",
+    "An environment says WHERE things run. It never says WHAT is ingested (that is config/sources/).",
+    "Paths are relative to the project root (the folder above api_ingestion/) unless absolute.",
+    "Secrets / machine-specific values: use ${ENV:VAR_NAME} - read from environment variables at run time,",
+    "and the run stops with a clear error if the variable is not set. Never commit real secrets here.",
+    "'overrides' is deep-merged over every source config in this env (e.g. shorter cooldowns in dev).",
+    "Keys starting with _ are ignored."
+  ],
+
+  "env": "<env-name>",
+
+  "lake": {
+    "root": "${ENV:LAKE_ROOT}",
+    "bucket": "data-lake-<env-name>"
+  },
+
+  "warehouse": {
+    "engine": "duckdb",
+    "path": "${ENV:WAREHOUSE_PATH}",
+    "silver_schema": "silver",
+    "gold_schema": "gold"
+  },
+
+  "snowflake": {
+    "account": "${ENV:SNOWFLAKE_ACCOUNT}",
+    "user": "${ENV:SNOWFLAKE_USER}",
+    "private_key_file": "${ENV:SNOWFLAKE_PRIVATE_KEY_PATH}",
+    "role": "DE_<ENV>_ROLE",
+    "warehouse": "WH_DE_<ENV>",
+    "database": "DE_<ENV>",
+    "raw_schema": "RAW",
+    "stage": "RAW.LAKE_STAGE"
+  },
+
+  "alerts": {
+    "webhook_env": "<ENV>_ALERT_WEBHOOK"
+  },
+
+  "pii": {
+    "salt_env": "<ENV>_PII_SALT",
+    "require_salt": true
+  },
+
+  "overrides": {}
+}

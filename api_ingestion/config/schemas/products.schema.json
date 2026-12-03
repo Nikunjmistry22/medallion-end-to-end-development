@@ -1,0 +1,321 @@
+{
+  "schema_version": 3,
+  "changelog": {
+    "1": "initial",
+    "2": "added _extra (JSON catch-all for nested new fields)",
+    "3": "mapping moved into this file (source/pii/transform per column); no column changes"
+  },
+  "root_table": "products",
+  "captured_fields": [],
+  "excluded_fields": [],
+  "tables": {
+    "products": {
+      "business_key": "product_id",
+      "primary_key": [
+        "product_id"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int64",
+          "nullable": false,
+          "source": "id"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "nullable": false,
+          "source": "title"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "source": "description"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "nullable": false,
+          "source": "category",
+          "transform": "lower"
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true,
+          "source": "brand"
+        },
+        {
+          "name": "sku",
+          "type": "string",
+          "nullable": false,
+          "source": "sku"
+        },
+        {
+          "name": "price",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "min": 0,
+          "source": "price"
+        },
+        {
+          "name": "discount_pct",
+          "type": "float64",
+          "nullable": true,
+          "min": 0,
+          "max": 100,
+          "source": "discountPercentage"
+        },
+        {
+          "name": "rating",
+          "type": "float64",
+          "nullable": true,
+          "min": 0,
+          "max": 5,
+          "source": "rating"
+        },
+        {
+          "name": "stock",
+          "type": "int32",
+          "nullable": false,
+          "min": 0,
+          "source": "stock"
+        },
+        {
+          "name": "weight",
+          "type": "float64",
+          "nullable": true,
+          "min": 0,
+          "source": "weight"
+        },
+        {
+          "name": "width",
+          "type": "float64",
+          "nullable": true,
+          "min": 0,
+          "source": "dimensions.width"
+        },
+        {
+          "name": "height",
+          "type": "float64",
+          "nullable": true,
+          "min": 0,
+          "source": "dimensions.height"
+        },
+        {
+          "name": "depth",
+          "type": "float64",
+          "nullable": true,
+          "min": 0,
+          "source": "dimensions.depth"
+        },
+        {
+          "name": "warranty_information",
+          "type": "string",
+          "nullable": true,
+          "source": "warrantyInformation"
+        },
+        {
+          "name": "shipping_information",
+          "type": "string",
+          "nullable": true,
+          "source": "shippingInformation"
+        },
+        {
+          "name": "availability_status",
+          "type": "string",
+          "nullable": true,
+          "source": "availabilityStatus"
+        },
+        {
+          "name": "return_policy",
+          "type": "string",
+          "nullable": true,
+          "source": "returnPolicy"
+        },
+        {
+          "name": "minimum_order_quantity",
+          "type": "int32",
+          "nullable": true,
+          "min": 0,
+          "source": "minimumOrderQuantity"
+        },
+        {
+          "name": "barcode",
+          "type": "string",
+          "nullable": true,
+          "source": "meta.barcode"
+        },
+        {
+          "name": "qr_code_url",
+          "type": "string",
+          "nullable": true,
+          "source": "meta.qrCode"
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "string",
+          "nullable": true,
+          "source": "thumbnail"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "source": "meta.createdAt"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "source": "meta.updatedAt"
+        },
+        {
+          "name": "_extra",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "product_reviews": {
+      "from_array": "reviews",
+      "parent_key": {
+        "product_id": "id"
+      },
+      "seq_column": "review_seq",
+      "primary_key": [
+        "product_id",
+        "review_seq"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "review_seq",
+          "type": "int32",
+          "nullable": false
+        },
+        {
+          "name": "rating",
+          "type": "int32",
+          "nullable": false,
+          "min": 1,
+          "max": 5,
+          "source": "rating"
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "nullable": true,
+          "source": "comment",
+          "pii": "scrub"
+        },
+        {
+          "name": "review_date",
+          "type": "timestamp",
+          "nullable": true,
+          "source": "date"
+        },
+        {
+          "name": "reviewer_name_masked",
+          "type": "string",
+          "nullable": true,
+          "source": "reviewerName",
+          "pii": "mask"
+        },
+        {
+          "name": "reviewer_email_hash",
+          "type": "string",
+          "nullable": true,
+          "source": "reviewerEmail",
+          "pii": "hash"
+        }
+      ]
+    },
+    "product_tags": {
+      "from_array": "tags",
+      "parent_key": {
+        "product_id": "id"
+      },
+      "scalar_column": "tag",
+      "dedupe": true,
+      "primary_key": [
+        "product_id",
+        "tag"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "nullable": false,
+          "transform": "lower"
+        }
+      ]
+    },
+    "product_images": {
+      "from_array": "images",
+      "parent_key": {
+        "product_id": "id"
+      },
+      "seq_column": "image_seq",
+      "scalar_column": "image_url",
+      "primary_key": [
+        "product_id",
+        "image_seq"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "image_seq",
+          "type": "int32",
+          "nullable": false
+        },
+        {
+          "name": "image_url",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  "lineage_columns": [
+    {
+      "name": "_batch_id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "_run_date",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "_source_page",
+      "type": "int32",
+      "nullable": false
+    },
+    {
+      "name": "_ingested_at",
+      "type": "timestamp",
+      "nullable": false
+    },
+    {
+      "name": "_processed_at",
+      "type": "timestamp",
+      "nullable": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# local-only extras: silver Parquet + DuckDB warehouse + DuckDB UI
+-r requirements.txt
+pyarrow==26.0.1
+duckdb==2.0.1

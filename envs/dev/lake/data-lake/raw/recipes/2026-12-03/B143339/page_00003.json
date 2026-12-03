@@ -1,0 +1,406 @@
+{
+  "_meta": {
+    "source": "recipes",
+    "batch_id": "B143339",
+    "page": 3,
+    "url": "https://dummyjson.com/recipes?limit=20&skip=40",
+    "fetched_at": "2026-12-03T09:03:40+00:00",
+    "attempts": 1,
+    "record_count": 10
+  },
+  "data": {
+    "recipes": [
+      {
+        "id": 41,
+        "name": "Caprese Bruschetta",
+        "ingredients": [
+          "Baguette, sliced",
+          "Tomatoes, diced",
+          "Fresh mozzarella, sliced",
+          "Fresh basil leaves",
+          "Balsamic glaze",
+          "Olive oil",
+          "Garlic, minced",
+          "Salt and pepper to taste"
+        ],
+        "instructions": [
+          "Preheat the oven broiler.",
+          "Place baguette slices on a baking sheet and toast under the broiler until golden.",
+          "In a bowl, combine diced tomatoes, sliced fresh mozzarella, minced garlic, and chopped fresh basil.",
+          "Drizzle with olive oil, balsamic glaze, and season with salt and pepper.",
+          "Spoon the tomato and mozzarella mixture onto the toasted baguette slices.",
+          "Serve these delightful Caprese Bruschettas as a quick and tasty appetizer."
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 5,
+        "servings": 6,
+        "difficulty": "Easy",
+        "cuisine": "Italian",
+        "caloriesPerServing": 150,
+        "tags": [
+          "Bruschetta",
+          "Italian"
+        ],
+        "userId": 148,
+        "image": "https://cdn.dummyjson.com/recipe-images/41.webp",
+        "rating": 4.2,
+        "reviewCount": 38,
+        "mealType": [
+          "Appetizer"
+        ]
+      },
+      {
+        "id": 42,
+        "name": "Teriyaki Chicken Stir-Fry",
+        "ingredients": [
+          "Chicken breast, thinly sliced",
+          "Broccoli florets",
+          "Bell peppers, sliced",
+          "Carrots, julienned",
+          "Soy sauce",
+          "Teriyaki sauce",
+          "Sesame oil",
+          "Garlic, minced",
+          "Ginger, grated",
+          "Cooked rice for serving"
+        ],
+        "instructions": [
+          "In a wok or skillet, heat sesame oil and sauté minced garlic and grated ginger until fragrant.",
+          "Add thinly sliced chicken and cook until browned.",
+          "Stir in broccoli florets, sliced bell peppers, and julienned carrots. Cook until vegetables are tender-crisp.",
+          "Pour soy sauce and teriyaki sauce over the stir-fry. Toss to combine.",
+          "Serve this quick Teriyaki Chicken Stir-Fry over cooked rice for a delicious meal."
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 10,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Japanese",
+        "caloriesPerServing": 320,
+        "tags": [
+          "Teriyaki chicken",
+          "Japanese",
+          "Stir-fry"
+        ],
+        "userId": 171,
+        "image": "https://cdn.dummyjson.com/recipe-images/42.webp",
+        "rating": 4.6,
+        "reviewCount": 95,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 43,
+        "name": "Mango Avocado Salsa",
+        "ingredients": [
+          "Mango, diced",
+          "Avocado, diced",
+          "Red onion, finely chopped",
+          "Cilantro, chopped",
+          "Lime juice",
+          "Salt and pepper to taste",
+          "Tortilla chips for serving"
+        ],
+        "instructions": [
+          "In a bowl, combine diced mango, diced avocado, finely chopped red onion, and chopped cilantro.",
+          "Drizzle with fresh lime juice and season with salt and pepper. Toss gently to combine.",
+          "Serve this refreshing Mango Avocado Salsa with tortilla chips for a quick and tasty snack."
+        ],
+        "prepTimeMinutes": 10,
+        "cookTimeMinutes": 0,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Mexican",
+        "caloriesPerServing": 90,
+        "tags": [
+          "Mango salsa",
+          "Mexican"
+        ],
+        "userId": 30,
+        "image": "https://cdn.dummyjson.com/recipe-images/43.webp",
+        "rating": 4.1,
+        "reviewCount": 78,
+        "mealType": [
+          "Snack",
+          "Appetizer"
+        ]
+      },
+      {
+        "id": 44,
+        "name": "Shrimp and Asparagus Stir-Fry",
+        "ingredients": [
+          "Shrimp, peeled and deveined",
+          "Asparagus spears, trimmed and cut into pieces",
+          "Soy sauce",
+          "Sesame oil",
+          "Garlic, minced",
+          "Ginger, grated",
+          "Red pepper flakes",
+          "Green onions, sliced",
+          "Cooked noodles or rice for serving"
+        ],
+        "instructions": [
+          "In a wok or skillet, heat sesame oil and sauté minced garlic, grated ginger, and red pepper flakes until fragrant.",
+          "Add shrimp and cook until they turn pink and opaque.",
+          "Stir in asparagus pieces and cook until crisp-tender.",
+          "Pour soy sauce over the stir-fry and toss to combine.",
+          "Serve this quick Shrimp and Asparagus Stir-Fry over cooked noodles or rice."
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 10,
+        "servings": 3,
+        "difficulty": "Easy",
+        "cuisine": "Asian",
+        "caloriesPerServing": 250,
+        "tags": [
+          "Shrimp stir-fry",
+          "Asian",
+          "Quick"
+        ],
+        "userId": 195,
+        "image": "https://cdn.dummyjson.com/recipe-images/44.webp",
+        "rating": 4.7,
+        "reviewCount": 13,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 45,
+        "name": "Italian Margherita Pizza",
+        "ingredients": [
+          "Pizza dough",
+          "Tomatoes, thinly sliced",
+          "Fresh mozzarella, sliced",
+          "Fresh basil leaves",
+          "Olive oil",
+          "Garlic, minced",
+          "Salt and pepper to taste"
+        ],
+        "instructions": [
+          "Preheat the oven to the highest temperature your oven can go.",
+          "Roll out pizza dough on a floured surface and transfer to a pizza stone or baking sheet.",
+          "Brush the dough with olive oil and sprinkle minced garlic over the surface.",
+          "Arrange thinly sliced tomatoes and fresh mozzarella slices on the dough.",
+          "Bake until the crust is golden and the cheese is melted and bubbly.",
+          "Top with fresh basil leaves and season with salt and pepper. Slice and serve this classic Margherita Pizza."
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 12,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Italian",
+        "caloriesPerServing": 280,
+        "tags": [
+          "Margherita pizza",
+          "Italian",
+          "Quick"
+        ],
+        "userId": 160,
+        "image": "https://cdn.dummyjson.com/recipe-images/45.webp",
+        "rating": 4.7,
+        "reviewCount": 98,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 46,
+        "name": "Pesto Pasta with Cherry Tomatoes",
+        "ingredients": [
+          "Penne pasta",
+          "Basil pesto sauce",
+          "Cherry tomatoes, halved",
+          "Parmesan cheese, grated",
+          "Salt and black pepper to taste"
+        ],
+        "instructions": [
+          "Cook penne pasta according to package instructions. Drain and set aside.",
+          "In a pan, warm basil pesto sauce. Add cooked pasta and toss to coat evenly.",
+          "Stir in halved cherry tomatoes and cook until they soften slightly.",
+          "Season with salt and black pepper to taste. Garnish with grated Parmesan cheese.",
+          "Serve this quick and flavorful Pesto Pasta with Cherry Tomatoes for a delicious meal."
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 10,
+        "servings": 3,
+        "difficulty": "Easy",
+        "cuisine": "Italian",
+        "caloriesPerServing": 320,
+        "tags": [
+          "Pesto pasta",
+          "Italian",
+          "Quick"
+        ],
+        "userId": 79,
+        "image": "https://cdn.dummyjson.com/recipe-images/46.webp",
+        "rating": 4.3,
+        "reviewCount": 54,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 47,
+        "name": "Hawaiian Chicken Skewers",
+        "ingredients": [
+          "Chicken breasts, cut into chunks",
+          "Pineapple chunks",
+          "Bell peppers, sliced",
+          "Red onion, cut into wedges",
+          "Soy sauce",
+          "Pineapple juice",
+          "Ketchup",
+          "Brown sugar",
+          "Garlic, minced",
+          "Wooden skewers, soaked in water"
+        ],
+        "instructions": [
+          "Preheat the grill or grill pan.",
+          "In a bowl, whisk together soy sauce, pineapple juice, ketchup, brown sugar, and minced garlic to make the marinade.",
+          "Thread chicken chunks, pineapple chunks, bell pepper slices, and red onion wedges onto soaked wooden skewers.",
+          "Brush the skewers with the marinade and grill until the chicken is cooked through.",
+          "Serve these Hawaiian Chicken Skewers with rice or as a tasty appetizer."
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 15,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Hawaiian",
+        "caloriesPerServing": 280,
+        "tags": [
+          "Chicken skewers",
+          "Hawaiian",
+          "Quick"
+        ],
+        "userId": 177,
+        "image": "https://cdn.dummyjson.com/recipe-images/47.webp",
+        "rating": 4.7,
+        "reviewCount": 77,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 48,
+        "name": "Cucumber Avocado Rolls",
+        "ingredients": [
+          "Sushi rice, seasoned",
+          "Nori sheets",
+          "Cucumber, julienned",
+          "Avocado, sliced",
+          "Soy sauce for dipping",
+          "Pickled ginger and wasabi for serving"
+        ],
+        "instructions": [
+          "Place a sheet of nori on a bamboo sushi rolling mat.",
+          "Spread seasoned sushi rice evenly over the nori, leaving a small border at the top.",
+          "Arrange julienned cucumber and sliced avocado along the bottom edge of the rice.",
+          "Roll the nori tightly from the bottom, using the bamboo mat to shape the roll.",
+          "Slice the roll into bite-sized pieces. Serve these refreshing Cucumber Avocado Rolls with soy sauce, pickled ginger, and wasabi."
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 0,
+        "servings": 3,
+        "difficulty": "Easy",
+        "cuisine": "Japanese",
+        "caloriesPerServing": 180,
+        "tags": [
+          "Sushi rolls",
+          "Japanese",
+          "Quick"
+        ],
+        "userId": 190,
+        "image": "https://cdn.dummyjson.com/recipe-images/48.webp",
+        "rating": 4.3,
+        "reviewCount": 94,
+        "mealType": [
+          "Appetizer",
+          "Lunch"
+        ]
+      },
+      {
+        "id": 49,
+        "name": "Mediterranean Chickpea Salad",
+        "ingredients": [
+          "Canned chickpeas, drained and rinsed",
+          "Cherry tomatoes, halved",
+          "Cucumber, diced",
+          "Red onion, finely chopped",
+          "Kalamata olives, sliced",
+          "Feta cheese, crumbled",
+          "Olive oil",
+          "Lemon juice",
+          "Dried oregano",
+          "Salt and pepper to taste"
+        ],
+        "instructions": [
+          "In a large bowl, combine chickpeas, cherry tomatoes, cucumber, red onion, olives, and feta cheese.",
+          "In a small bowl, whisk together olive oil, lemon juice, dried oregano, salt, and pepper to make the dressing.",
+          "Pour the dressing over the salad and toss gently to combine.",
+          "Chill before serving. Enjoy this quick and refreshing Mediterranean Chickpea Salad."
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 0,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Mediterranean",
+        "caloriesPerServing": 220,
+        "tags": [
+          "Chickpea salad",
+          "Mediterranean",
+          "Quick"
+        ],
+        "userId": 183,
+        "image": "https://cdn.dummyjson.com/recipe-images/49.webp",
+        "rating": 4.7,
+        "reviewCount": 70,
+        "mealType": [
+          "Lunch",
+          "Side Dish"
+        ]
+      },
+      {
+        "id": 50,
+        "name": "Pineapple Coconut Smoothie",
+        "ingredients": [
+          "Pineapple chunks, fresh or frozen",
+          "Coconut milk",
+          "Greek yogurt",
+          "Banana, peeled and sliced",
+          "Honey",
+          "Ice cubes"
+        ],
+        "instructions": [
+          "In a blender, combine pineapple chunks, coconut milk, Greek yogurt, banana, and honey.",
+          "Blend until smooth and creamy.",
+          "Add ice cubes and blend again until the smoothie is chilled.",
+          "Pour into a glass and enjoy the tropical goodness of this Pineapple Coconut Smoothie!"
+        ],
+        "prepTimeMinutes": 10,
+        "cookTimeMinutes": 0,
+        "servings": 2,
+        "difficulty": "Easy",
+        "cuisine": "Smoothie",
+        "caloriesPerServing": 200,
+        "tags": [
+          "Smoothie",
+          "Pineapple",
+          "Coconut"
+        ],
+        "userId": 172,
+        "image": "https://cdn.dummyjson.com/recipe-images/50.webp",
+        "rating": 4.4,
+        "reviewCount": 45,
+        "mealType": [
+          "Breakfast",
+          "Beverage"
+        ]
+      }
+    ],
+    "total": 50,
+    "skip": 40,
+    "limit": 10
+  }
+}

@@ -1,0 +1,4 @@
+# ingestion + Snowflake loader + dbt (what CI needs)
+snowflake-connector-python==3.14.0
+dbt-core==1.12.8
+dbt-snowflake==1.10.2
