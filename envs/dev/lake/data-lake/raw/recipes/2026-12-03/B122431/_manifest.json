@@ -1,0 +1,32 @@
+{
+  "source": "recipes",
+  "batch_id": "B122431",
+  "run_date": "2026-12-03",
+  "status": "COMPLETE",
+  "started_at": "2026-12-03T12:24:31+00:00",
+  "completed_at": "2026-12-03T12:24:31+00:00",
+  "resumed_count": 0,
+  "page_count": 3,
+  "record_count": 50,
+  "expected_record_count": 50,
+  "files": [
+    {
+      "key": "raw/recipes/2026-12-03/B122431/page_00001.json",
+      "size_bytes": 28116,
+      "md5": "e1f4aa2f1a53c0b54260eb26c28c7a1f",
+      "record_count": 20
+    },
+    {
+      "key": "raw/recipes/2026-12-03/B122431/page_00002.json",
+      "size_bytes": 25194,
+      "md5": "4ebd68b7f04b43957d3827231837c936",
+      "record_count": 20
+    },
+    {
+      "key": "raw/recipes/2026-12-03/B122431/page_00003.json",
+      "size_bytes": 13514,
+      "md5": "27e67a3a73df759e31a0e4cbd6b62538",
+      "record_count": 10
+    }
+  ]
+}
