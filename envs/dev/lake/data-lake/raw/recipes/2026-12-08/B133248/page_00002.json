@@ -1,0 +1,781 @@
+{
+  "_meta": {
+    "source": "recipes",
+    "batch_id": "B133248",
+    "page": 2,
+    "url": "https://dummyjson.com/recipes?limit=20&skip=20",
+    "fetched_at": "2026-12-08T13:32:48+00:00",
+    "attempts": 1,
+    "record_count": 20
+  },
+  "data": {
+    "recipes": [
+      {
+        "id": 21,
+        "name": "Thai Green Curry",
+        "ingredients": [
+          "Chicken thighs, boneless and skinless",
+          "Green curry paste",
+          "Coconut milk",
+          "Fish sauce",
+          "Sugar",
+          "Eggplant, sliced",
+          "Bell peppers, sliced",
+          "Basil leaves",
+          "Jasmine rice for serving"
+        ],
+        "instructions": [
+          "In a pot, simmer green curry paste in coconut milk.",
+          "Add chicken, fish sauce, and sugar. Cook until chicken is tender.",
+          "Stir in sliced eggplant and bell peppers. Simmer until vegetables are cooked.",
+          "Garnish with fresh basil leaves.",
+          "Serve hot over jasmine rice and enjoy this Thai classic!"
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 30,
+        "servings": 4,
+        "difficulty": "Medium",
+        "cuisine": "Thai",
+        "caloriesPerServing": 480,
+        "tags": [
+          "Curry",
+          "Thai"
+        ],
+        "userId": 153,
+        "image": "https://cdn.dummyjson.com/recipe-images/21.webp",
+        "rating": 4.2,
+        "reviewCount": 18,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 22,
+        "name": "Mango Lassi",
+        "ingredients": [
+          "Ripe mango, peeled and diced",
+          "Yogurt",
+          "Milk",
+          "Honey",
+          "Cardamom powder",
+          "Ice cubes"
+        ],
+        "instructions": [
+          "In a blender, combine diced mango, yogurt, milk, honey, and cardamom powder.",
+          "Blend until smooth and creamy.",
+          "Add ice cubes and blend again until the lassi is chilled.",
+          "Pour into glasses and garnish with a sprinkle of cardamom.",
+          "Enjoy this refreshing Mango Lassi!"
+        ],
+        "prepTimeMinutes": 10,
+        "cookTimeMinutes": 0,
+        "servings": 2,
+        "difficulty": "Easy",
+        "cuisine": "Indian",
+        "caloriesPerServing": 180,
+        "tags": [
+          "Lassi",
+          "Mango",
+          "Indian",
+          "Pakistani",
+          "Asian"
+        ],
+        "userId": 76,
+        "image": "https://cdn.dummyjson.com/recipe-images/22.webp",
+        "rating": 4.7,
+        "reviewCount": 15,
+        "mealType": [
+          "Beverage"
+        ]
+      },
+      {
+        "id": 23,
+        "name": "Italian Tiramisu",
+        "ingredients": [
+          "Espresso, brewed and cooled",
+          "Ladyfinger cookies",
+          "Mascarpone cheese",
+          "Heavy cream",
+          "Sugar",
+          "Cocoa powder"
+        ],
+        "instructions": [
+          "In a bowl, whip heavy cream until stiff peaks form.",
+          "In another bowl, mix mascarpone cheese and sugar until smooth.",
+          "Gently fold the whipped cream into the mascarpone mixture.",
+          "Dip ladyfinger cookies into brewed espresso and layer them in a serving dish.",
+          "Spread a layer of the mascarpone mixture over the cookies.",
+          "Repeat layers and finish with a dusting of cocoa powder.",
+          "Chill in the refrigerator for a few hours before serving.",
+          "Indulge in the decadence of this classic Italian Tiramisu!"
+        ],
+        "prepTimeMinutes": 30,
+        "cookTimeMinutes": 0,
+        "servings": 6,
+        "difficulty": "Medium",
+        "cuisine": "Italian",
+        "caloriesPerServing": 350,
+        "tags": [
+          "Tiramisu",
+          "Italian"
+        ],
+        "userId": 130,
+        "image": "https://cdn.dummyjson.com/recipe-images/23.webp",
+        "rating": 4.6,
+        "reviewCount": 0,
+        "mealType": [
+          "Dessert"
+        ]
+      },
+      {
+        "id": 24,
+        "name": "Turkish Kebabs",
+        "ingredients": [
+          "Ground lamb or beef",
+          "Onions, grated",
+          "Garlic, minced",
+          "Parsley, finely chopped",
+          "Cumin",
+          "Coriander",
+          "Red pepper flakes",
+          "Salt and pepper to taste",
+          "Flatbread for serving",
+          "Tahini sauce"
+        ],
+        "instructions": [
+          "In a bowl, mix ground meat, grated onions, minced garlic, chopped parsley, and spices.",
+          "Form the mixture into kebab shapes and grill until fully cooked.",
+          "Serve the kebabs on flatbread with a drizzle of tahini sauce.",
+          "Enjoy these flavorful Turkish Kebabs with your favorite sides."
+        ],
+        "prepTimeMinutes": 25,
+        "cookTimeMinutes": 15,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Turkish",
+        "caloriesPerServing": 280,
+        "tags": [
+          "Kebabs",
+          "Turkish",
+          "Grilling"
+        ],
+        "userId": 26,
+        "image": "https://cdn.dummyjson.com/recipe-images/24.webp",
+        "rating": 4.6,
+        "reviewCount": 78,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 25,
+        "name": "Blueberry Banana Smoothie",
+        "ingredients": [
+          "Blueberries, fresh or frozen",
+          "Banana, peeled and sliced",
+          "Greek yogurt",
+          "Almond milk",
+          "Honey",
+          "Chia seeds (optional)"
+        ],
+        "instructions": [
+          "In a blender, combine blueberries, banana, Greek yogurt, almond milk, and honey.",
+          "Blend until smooth and creamy.",
+          "Add chia seeds for extra nutrition and blend briefly.",
+          "Pour into a glass and enjoy this nutritious Blueberry Banana Smoothie!"
+        ],
+        "prepTimeMinutes": 10,
+        "cookTimeMinutes": 0,
+        "servings": 1,
+        "difficulty": "Easy",
+        "cuisine": "Smoothie",
+        "caloriesPerServing": 220,
+        "tags": [
+          "Smoothie",
+          "Blueberry",
+          "Banana"
+        ],
+        "userId": 16,
+        "image": "https://cdn.dummyjson.com/recipe-images/25.webp",
+        "rating": 4.8,
+        "reviewCount": 30,
+        "mealType": [
+          "Breakfast",
+          "Beverage"
+        ]
+      },
+      {
+        "id": 26,
+        "name": "Mexican Street Corn (Elote)",
+        "ingredients": [
+          "Corn on the cob",
+          "Mayonnaise",
+          "Cotija cheese, crumbled",
+          "Chili powder",
+          "Lime wedges"
+        ],
+        "instructions": [
+          "Grill or roast corn on the cob until kernels are charred.",
+          "Brush each cob with mayonnaise, then sprinkle with crumbled Cotija cheese and chili powder.",
+          "Serve with lime wedges for squeezing over the top.",
+          "Enjoy this delicious and flavorful Mexican Street Corn!"
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 15,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Mexican",
+        "caloriesPerServing": 180,
+        "tags": [
+          "Elote",
+          "Mexican",
+          "Street food"
+        ],
+        "userId": 93,
+        "image": "https://cdn.dummyjson.com/recipe-images/26.webp",
+        "rating": 4.6,
+        "reviewCount": 2,
+        "mealType": [
+          "Snack",
+          "Side Dish"
+        ]
+      },
+      {
+        "id": 27,
+        "name": "Russian Borscht",
+        "ingredients": [
+          "Beets, peeled and shredded",
+          "Cabbage, shredded",
+          "Potatoes, diced",
+          "Onions, finely chopped",
+          "Carrots, grated",
+          "Tomato paste",
+          "Beef or vegetable broth",
+          "Garlic, minced",
+          "Bay leaves",
+          "Sour cream for serving"
+        ],
+        "instructions": [
+          "In a pot, sauté chopped onions and garlic until softened.",
+          "Add shredded beets, cabbage, diced potatoes, grated carrots, and tomato paste.",
+          "Pour in broth and add bay leaves. Simmer until vegetables are tender.",
+          "Serve hot with a dollop of sour cream on top.",
+          "Enjoy the hearty and comforting flavors of Russian Borscht!"
+        ],
+        "prepTimeMinutes": 30,
+        "cookTimeMinutes": 40,
+        "servings": 6,
+        "difficulty": "Medium",
+        "cuisine": "Russian",
+        "caloriesPerServing": 220,
+        "tags": [
+          "Borscht",
+          "Russian",
+          "Soup"
+        ],
+        "userId": 1,
+        "image": "https://cdn.dummyjson.com/recipe-images/27.webp",
+        "rating": 4.3,
+        "reviewCount": 39,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 28,
+        "name": "South Indian Masala Dosa",
+        "ingredients": [
+          "Dosa batter (fermented rice and urad dal batter)",
+          "Potatoes, boiled and mashed",
+          "Onions, finely chopped",
+          "Mustard seeds",
+          "Cumin seeds",
+          "Curry leaves",
+          "Turmeric powder",
+          "Green chilies, chopped",
+          "Ghee",
+          "Coconut chutney for serving"
+        ],
+        "instructions": [
+          "In a pan, heat ghee and add mustard seeds, cumin seeds, and curry leaves.",
+          "Add chopped onions, green chilies, and turmeric powder. Sauté until onions are golden brown.",
+          "Mix in boiled and mashed potatoes. Cook until well combined and seasoned.",
+          "Spread dosa batter on a hot griddle to make thin pancakes.",
+          "Place a spoonful of the potato mixture in the center, fold, and serve hot.",
+          "Pair with coconut chutney for a delicious South Indian meal."
+        ],
+        "prepTimeMinutes": 40,
+        "cookTimeMinutes": 20,
+        "servings": 4,
+        "difficulty": "Medium",
+        "cuisine": "Indian",
+        "caloriesPerServing": 320,
+        "tags": [
+          "Dosa",
+          "Indian",
+          "Asian"
+        ],
+        "userId": 138,
+        "image": "https://cdn.dummyjson.com/recipe-images/28.webp",
+        "rating": 4.4,
+        "reviewCount": 96,
+        "mealType": [
+          "Breakfast"
+        ]
+      },
+      {
+        "id": 29,
+        "name": "Lebanese Falafel Wrap",
+        "ingredients": [
+          "Falafel balls",
+          "Whole wheat or regular wraps",
+          "Tomatoes, diced",
+          "Cucumbers, sliced",
+          "Red onions, thinly sliced",
+          "Lettuce, shredded",
+          "Tahini sauce",
+          "Fresh parsley, chopped"
+        ],
+        "instructions": [
+          "Warm falafel balls according to package instructions.",
+          "Place a generous serving of falafel in the center of each wrap.",
+          "Top with diced tomatoes, sliced cucumbers, red onions, shredded lettuce, and fresh parsley.",
+          "Drizzle with tahini sauce and wrap tightly.",
+          "Enjoy this Lebanese Falafel Wrap filled with fresh and flavorful ingredients!"
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 10,
+        "servings": 2,
+        "difficulty": "Easy",
+        "cuisine": "Lebanese",
+        "caloriesPerServing": 400,
+        "tags": [
+          "Falafel",
+          "Lebanese",
+          "Wrap"
+        ],
+        "userId": 110,
+        "image": "https://cdn.dummyjson.com/recipe-images/29.webp",
+        "rating": 4.7,
+        "reviewCount": 84,
+        "mealType": [
+          "Lunch"
+        ]
+      },
+      {
+        "id": 30,
+        "name": "Brazilian Caipirinha",
+        "ingredients": [
+          "Cachaça (Brazilian sugarcane spirit)",
+          "Lime, cut into wedges",
+          "Granulated sugar",
+          "Ice cubes"
+        ],
+        "instructions": [
+          "In a glass, muddle lime wedges with granulated sugar to release the juice.",
+          "Fill the glass with ice cubes.",
+          "Pour cachaça over the ice and stir well.",
+          "Sip and enjoy the refreshing taste of the Brazilian Caipirinha!",
+          "Adjust sugar and lime to suit your taste preferences."
+        ],
+        "prepTimeMinutes": 5,
+        "cookTimeMinutes": 0,
+        "servings": 1,
+        "difficulty": "Easy",
+        "cuisine": "Brazilian",
+        "caloriesPerServing": 150,
+        "tags": [
+          "Caipirinha",
+          "Brazilian",
+          "Cocktail"
+        ],
+        "userId": 134,
+        "image": "https://cdn.dummyjson.com/recipe-images/30.webp",
+        "rating": 4.4,
+        "reviewCount": 55,
+        "mealType": [
+          "Beverage"
+        ]
+      },
+      {
+        "id": 31,
+        "name": "Spanish Patatas Bravas",
+        "ingredients": [
+          "Potatoes, diced",
+          "Olive oil",
+          "Garlic, minced",
+          "Smoked paprika",
+          "Tomato sauce",
+          "Mayonnaise",
+          "Hot sauce",
+          "Fresh parsley, chopped"
+        ],
+        "instructions": [
+          "Preheat oven to 425°F (220°C).",
+          "Toss diced potatoes with olive oil, minced garlic, and smoked paprika. Roast until crispy.",
+          "In a small saucepan, heat tomato sauce, mayonnaise, and hot sauce. Stir until warm.",
+          "Drizzle the sauce over the roasted potatoes and garnish with fresh parsley.",
+          "Serve these flavorful Spanish Patatas Bravas as a delicious appetizer."
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 30,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Spanish",
+        "caloriesPerServing": 240,
+        "tags": [
+          "Patatas bravas",
+          "Spanish"
+        ],
+        "userId": 129,
+        "image": "https://cdn.dummyjson.com/recipe-images/31.webp",
+        "rating": 4.5,
+        "reviewCount": 21,
+        "mealType": [
+          "Appetizer"
+        ]
+      },
+      {
+        "id": 32,
+        "name": "Vietnamese Fresh Spring Rolls",
+        "ingredients": [
+          "Rice paper wrappers",
+          "Shrimp, cooked and sliced",
+          "Rice vermicelli, cooked",
+          "Lettuce leaves",
+          "Carrots, julienned",
+          "Cucumber, julienned",
+          "Fresh mint leaves",
+          "Peanut dipping sauce"
+        ],
+        "instructions": [
+          "Dip rice paper wrappers in warm water to soften.",
+          "Lay a wrapper on a flat surface and fill with shrimp, rice vermicelli, lettuce, carrots, cucumber, and mint leaves.",
+          "Fold the sides of the wrapper and roll tightly to seal.",
+          "Serve these Vietnamese Fresh Spring Rolls with peanut dipping sauce.",
+          "Enjoy these light and refreshing rolls as a delightful appetizer or snack."
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 10,
+        "servings": 4,
+        "difficulty": "Easy",
+        "cuisine": "Vietnamese",
+        "caloriesPerServing": 180,
+        "tags": [
+          "Spring rolls",
+          "Vietnamese"
+        ],
+        "userId": 113,
+        "image": "https://cdn.dummyjson.com/recipe-images/32.webp",
+        "rating": 4.2,
+        "reviewCount": 97,
+        "mealType": [
+          "Appetizer"
+        ]
+      },
+      {
+        "id": 33,
+        "name": "Mediterranean Quinoa Salad",
+        "ingredients": [
+          "Quinoa, cooked",
+          "Cherry tomatoes, halved",
+          "Cucumber, diced",
+          "Kalamata olives, sliced",
+          "Red onion, finely chopped",
+          "Feta cheese, crumbled",
+          "Fresh parsley, chopped",
+          "Lemon vinaigrette dressing"
+        ],
+        "instructions": [
+          "In a large bowl, combine cooked quinoa, cherry tomatoes, cucumber, olives, red onion, feta cheese, and parsley.",
+          "Drizzle with lemon vinaigrette dressing and toss to combine.",
+          "Chill before serving. This Mediterranean Quinoa Salad is perfect as a refreshing side dish."
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 15,
+        "servings": 6,
+        "difficulty": "Easy",
+        "cuisine": "Mediterranean",
+        "caloriesPerServing": 220,
+        "tags": [
+          "Quinoa salad",
+          "Mediterranean"
+        ],
+        "userId": 154,
+        "image": "https://cdn.dummyjson.com/recipe-images/33.webp",
+        "rating": 4.8,
+        "reviewCount": 83,
+        "mealType": [
+          "Lunch",
+          "Side Dish"
+        ]
+      },
+      {
+        "id": 34,
+        "name": "Japanese Matcha Green Tea Ice Cream",
+        "ingredients": [
+          "Heavy cream",
+          "Whole milk",
+          "Granulated sugar",
+          "Matcha green tea powder",
+          "Egg yolks"
+        ],
+        "instructions": [
+          "In a saucepan, heat heavy cream, whole milk, and granulated sugar until it begins to steam.",
+          "Whisk in matcha green tea powder until fully combined.",
+          "In a separate bowl, whisk egg yolks. Slowly pour the hot milk mixture into the yolks, whisking continuously.",
+          "Return the mixture to the saucepan and heat until it thickens. Do not boil.",
+          "Strain the mixture and let it cool. Churn in an ice cream maker according to the manufacturer's instructions.",
+          "Freeze until firm. Indulge in the creamy goodness of Japanese Matcha Green Tea Ice Cream!"
+        ],
+        "prepTimeMinutes": 30,
+        "cookTimeMinutes": 15,
+        "servings": 4,
+        "difficulty": "Medium",
+        "cuisine": "Japanese",
+        "caloriesPerServing": 280,
+        "tags": [
+          "Matcha ice cream",
+          "Japanese"
+        ],
+        "userId": 174,
+        "image": "https://cdn.dummyjson.com/recipe-images/34.webp",
+        "rating": 4.2,
+        "reviewCount": 87,
+        "mealType": [
+          "Dessert"
+        ]
+      },
+      {
+        "id": 35,
+        "name": "Brazilian Chocolate Brigadeiros",
+        "ingredients": [
+          "Sweetened condensed milk",
+          "Cocoa powder",
+          "Unsalted butter",
+          "Chocolate sprinkles"
+        ],
+        "instructions": [
+          "In a saucepan, combine sweetened condensed milk, cocoa powder, and unsalted butter.",
+          "Cook over medium heat, stirring constantly, until the mixture thickens and pulls away from the pan.",
+          "Let the mixture cool. Grease your hands with butter and roll into small balls.",
+          "Coat the brigadeiros in chocolate sprinkles.",
+          "These Brazilian Chocolate Brigadeiros are a delightful sweet treat!"
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 10,
+        "servings": 8,
+        "difficulty": "Easy",
+        "cuisine": "Brazilian",
+        "caloriesPerServing": 120,
+        "tags": [
+          "Brigadeiros",
+          "Brazilian"
+        ],
+        "userId": 175,
+        "image": "https://cdn.dummyjson.com/recipe-images/35.webp",
+        "rating": 4.2,
+        "reviewCount": 65,
+        "mealType": [
+          "Dessert"
+        ]
+      },
+      {
+        "id": 36,
+        "name": "Mexican Chicken Enchiladas",
+        "ingredients": [
+          "Chicken breasts, cooked and shredded",
+          "Corn tortillas",
+          "Enchilada sauce",
+          "Black beans, drained and rinsed",
+          "Corn kernels",
+          "Shredded Mexican cheese blend",
+          "Fresh cilantro, chopped",
+          "Sour cream for serving"
+        ],
+        "instructions": [
+          "Preheat oven to 375°F (190°C).",
+          "In a bowl, mix shredded chicken with black beans, corn, and chopped cilantro.",
+          "Fill each corn tortilla with the chicken mixture and roll tightly.",
+          "Place the rolled enchiladas in a baking dish, cover with enchilada sauce, and sprinkle with shredded cheese.",
+          "Bake until the cheese is melted and bubbly.",
+          "Serve hot with a dollop of sour cream. Enjoy these delicious Mexican Chicken Enchiladas!"
+        ],
+        "prepTimeMinutes": 25,
+        "cookTimeMinutes": 20,
+        "servings": 4,
+        "difficulty": "Medium",
+        "cuisine": "Mexican",
+        "caloriesPerServing": 380,
+        "tags": [
+          "Enchiladas",
+          "Mexican",
+          "Main course"
+        ],
+        "userId": 8,
+        "image": "https://cdn.dummyjson.com/recipe-images/36.webp",
+        "rating": 4.1,
+        "reviewCount": 67,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 37,
+        "name": "Thai Coconut Shrimp Curry",
+        "ingredients": [
+          "Shrimp, peeled and deveined",
+          "Coconut milk",
+          "Red curry paste",
+          "Fish sauce",
+          "Sugar",
+          "Bell peppers, sliced",
+          "Zucchini, sliced",
+          "Fresh basil leaves",
+          "Jasmine rice for serving"
+        ],
+        "instructions": [
+          "In a pan, simmer coconut milk with red curry paste, fish sauce, and sugar.",
+          "Add sliced bell peppers and zucchini. Cook until vegetables are tender.",
+          "Add shrimp and cook until they turn pink and opaque.",
+          "Stir in fresh basil leaves.",
+          "Serve this Thai Coconut Shrimp Curry over jasmine rice for a flavorful meal."
+        ],
+        "prepTimeMinutes": 20,
+        "cookTimeMinutes": 15,
+        "servings": 3,
+        "difficulty": "Medium",
+        "cuisine": "Thai",
+        "caloriesPerServing": 420,
+        "tags": [
+          "Shrimp curry",
+          "Thai",
+          "Main course"
+        ],
+        "userId": 113,
+        "image": "https://cdn.dummyjson.com/recipe-images/37.webp",
+        "rating": 4.9,
+        "reviewCount": 85,
+        "mealType": [
+          "Dinner"
+        ]
+      },
+      {
+        "id": 38,
+        "name": "Greek Spanakopita",
+        "ingredients": [
+          "Phyllo dough",
+          "Spinach, chopped and cooked",
+          "Feta cheese, crumbled",
+          "Onions, finely chopped",
+          "Eggs",
+          "Olive oil",
+          "Dill, chopped",
+          "Salt and pepper to taste"
+        ],
+        "instructions": [
+          "Preheat oven to 375°F (190°C).",
+          "In a bowl, mix cooked chopped spinach with crumbled feta, chopped onions, beaten eggs, olive oil, dill, salt, and pepper.",
+          "Layer sheets of phyllo dough in a baking dish, brushing each layer with olive oil.",
+          "Spread the spinach and feta mixture over the phyllo layers.",
+          "Top with more phyllo layers, brushing each with olive oil.",
+          "Bake until golden brown. Slice and serve this delicious Greek Spanakopita!"
+        ],
+        "prepTimeMinutes": 30,
+        "cookTimeMinutes": 40,
+        "servings": 8,
+        "difficulty": "Medium",
+        "cuisine": "Greek",
+        "caloriesPerServing": 280,
+        "tags": [
+          "Spanakopita",
+          "Greek"
+        ],
+        "userId": 68,
+        "image": "https://cdn.dummyjson.com/recipe-images/38.webp",
+        "rating": 4.6,
+        "reviewCount": 19,
+        "mealType": [
+          "Appetizer"
+        ]
+      },
+      {
+        "id": 39,
+        "name": "Moroccan Couscous Salad",
+        "ingredients": [
+          "Couscous, cooked",
+          "Chickpeas, cooked",
+          "Cherry tomatoes, halved",
+          "Cucumber, diced",
+          "Red onion, finely chopped",
+          "Fresh mint leaves, chopped",
+          "Feta cheese, crumbled",
+          "Lemon vinaigrette dressing"
+        ],
+        "instructions": [
+          "In a large bowl, combine cooked couscous, chickpeas, cherry tomatoes, cucumber, red onion, mint leaves, and crumbled feta.",
+          "Drizzle with lemon vinaigrette dressing and toss to combine.",
+          "Chill before serving. This Moroccan Couscous Salad makes a refreshing side dish."
+        ],
+        "prepTimeMinutes": 15,
+        "cookTimeMinutes": 10,
+        "servings": 6,
+        "difficulty": "Easy",
+        "cuisine": "Moroccan",
+        "caloriesPerServing": 260,
+        "tags": [
+          "Couscous salad",
+          "Moroccan"
+        ],
+        "userId": 102,
+        "image": "https://cdn.dummyjson.com/recipe-images/39.webp",
+        "rating": 4.1,
+        "reviewCount": 19,
+        "mealType": [
+          "Lunch",
+          "Side Dish"
+        ]
+      },
+      {
+        "id": 40,
+        "name": "Classic Mojito",
+        "ingredients": [
+          "Fresh mint leaves",
+          "Lime, cut into wedges",
+          "Granulated sugar",
+          "White rum",
+          "Club soda",
+          "Ice cubes"
+        ],
+        "instructions": [
+          "In a glass, muddle fresh mint leaves with granulated sugar and lime wedges to release the flavors.",
+          "Add white rum and stir well.",
+          "Fill the glass with ice cubes and top with club soda.",
+          "Stir gently and garnish with a sprig of mint.",
+          "Sip and enjoy the classic and refreshing taste of a Mojito!"
+        ],
+        "prepTimeMinutes": 10,
+        "cookTimeMinutes": 0,
+        "servings": 1,
+        "difficulty": "Easy",
+        "cuisine": "Cocktail",
+        "caloriesPerServing": 150,
+        "tags": [
+          "Mojito",
+          "Cuban",
+          "Cocktail"
+        ],
+        "userId": 191,
+        "image": "https://cdn.dummyjson.com/recipe-images/40.webp",
+        "rating": 4.7,
+        "reviewCount": 89,
+        "mealType": [
+          "Beverage"
+        ]
+      }
+    ],
+    "total": 50,
+    "skip": 20,
+    "limit": 20
+  }
+}
