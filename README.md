@@ -3,16 +3,28 @@
 An end-to-end medallion pipeline: **API → raw lake (bronze) → Snowflake → dbt (silver, SCD2, gold)**, run by GitHub Actions.
 Sources: `products` and `recipes` from dummyjson.com. Adding a source takes config files only.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    API["dummyjson API<br/>products, recipes"]
+    RAW[("Raw lake (Bronze)<br/>page JSON + _manifest.json")]
+    SFRAW[("Snowflake RAW.API_PAGES<br/>VARIANT, one row per page")]
+    STG["STAGING (Silver)<br/>typed, incremental merge,<br/>PII hashed"]
+    SNAP["SNAPSHOTS<br/>SCD Type 2"]
+    MARTS["MARTS (Gold)<br/>dim_product, dim_recipe,<br/>fct_product_reviews"]
+    GHA{{"GitHub Actions<br/>daily run + PR checks"}}
+
+    API -->|"ingest.py<br/>retries, checkpoints,<br/>dead-letter replay"| RAW
+    RAW -->|"load_snowflake.py<br/>COMPLETE batches only,<br/>md5 + count checks"| SFRAW
+    SFRAW -->|"dbt build"| STG
+    STG --> SNAP --> MARTS
+    GHA -.->|orchestrates| API
+    GHA -.-> SFRAW
+    GHA -.-> STG
 ```
- API ──► ingest.py ──► envs/dev/lake/data-lake/raw/<source>/<date>/<Bhhmmss>/page_*.json + _manifest.json
-                              (committed to this repo = raw storage for now)
-                                        │ load_snowflake.py   (only COMPLETE batches, md5 + count checks)
-                                        ▼
-                     Snowflake DE_DEV.RAW.API_PAGES  (VARIANT, one row per page)
-                                        │ dbt build
-                                        ▼
-         STAGING (typed, PII-safe history) ─► SNAPSHOTS (SCD2) ─► MARTS (dim_product, dim_recipe, fct_product_reviews)
-```
+
+Raw batches are committed to this repo for now (`envs/dev/lake/data-lake/raw/<source>/<date>/<Bhhmmss>/`). Every run sends at most one combined alert.
 
 Full write-up: [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md) · dbt details: [dbt/README.md](dbt/README.md)
 
