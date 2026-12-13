@@ -1,0 +1,56 @@
+{
+  "source": "products",
+  "batch_id": "B162431",
+  "run_date": "2026-12-13",
+  "status": "COMPLETE",
+  "started_at": "2026-12-13T16:24:31+00:00",
+  "completed_at": "2026-12-13T16:24:34+00:00",
+  "resumed_count": 0,
+  "page_count": 7,
+  "record_count": 194,
+  "expected_record_count": 194,
+  "files": [
+    {
+      "key": "raw/products/2026-12-13/B162431/page_00001.json",
+      "size_bytes": 64503,
+      "md5": "70e060d0e450c385ccde91a10380b4af",
+      "record_count": 30
+    },
+    {
+      "key": "raw/products/2026-12-13/B162431/page_00002.json",
+      "size_bytes": 63854,
+      "md5": "799889d983ca60bd2383a1c82da483d1",
+      "record_count": 30
+    },
+    {
+      "key": "raw/products/2026-12-13/B162431/page_00003.json",
+      "size_bytes": 68176,
+      "md5": "02ab738223b93b99a845733b8cb51705",
+      "record_count": 30
+    },
+    {
+      "key": "raw/products/2026-12-13/B162431/page_00004.json",
+      "size_bytes": 70955,
+      "md5": "5db46eefab3adfe8020e0c4a34cfc1ad",
+      "record_count": 30
+    },
+    {
+      "key": "raw/products/2026-12-13/B162431/page_00005.json",
+      "size_bytes": 67795,
+      "md5": "f74f3222248fa4cdd800785a4b04e72e",
+      "record_count": 30
+    },
+    {
+      "key": "raw/products/2026-12-13/B162431/page_00006.json",
+      "size_bytes": 71667,
+      "md5": "7f3c3fe316021033403620558ba9712e",
+      "record_count": 30
+    },
+    {
+      "key": "raw/products/2026-12-13/B162431/page_00007.json",
+      "size_bytes": 34019,
+      "md5": "b6e00c68893b706d22003bce369fe628",
+      "record_count": 14
+    }
+  ]
+}
