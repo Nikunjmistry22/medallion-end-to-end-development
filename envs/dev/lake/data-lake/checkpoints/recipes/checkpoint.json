@@ -1,33 +1,33 @@
 {
   "source": "recipes",
-  "batch_id": "B215801",
-  "run_date": "2026-12-15",
+  "batch_id": "B133904",
+  "run_date": "2026-12-16",
   "status": "COMPLETE",
-  "started_at": "2026-12-15T21:58:01+00:00",
+  "started_at": "2026-12-16T13:39:04+00:00",
   "next_page": 4,
   "total_pages": 3,
   "total_records_expected": 50,
   "completed_pages": {
     "1": {
-      "key": "raw/recipes/2026-12-15/B215801/page_00001.json",
+      "key": "raw/recipes/2026-12-16/B133904/page_00001.json",
       "size_bytes": 28116,
-      "md5": "9b75d161367efaced9b2df643c051090",
+      "md5": "c70c0bc521e837fa7715cd25976b8520",
       "record_count": 20
     },
     "2": {
-      "key": "raw/recipes/2026-12-15/B215801/page_00002.json",
+      "key": "raw/recipes/2026-12-16/B133904/page_00002.json",
       "size_bytes": 25194,
-      "md5": "7e567a82d494c9d2d3199b0fef6a051d",
+      "md5": "80ed1222296349be82175f5e6a75e23b",
       "record_count": 20
     },
     "3": {
-      "key": "raw/recipes/2026-12-15/B215801/page_00003.json",
+      "key": "raw/recipes/2026-12-16/B133904/page_00003.json",
       "size_bytes": 13514,
-      "md5": "279eccdf61c1cc7ab61c518491ec467e",
+      "md5": "003ded05b99b6577963a5d91c60cb0d9",
       "record_count": 10
     }
   },
   "failed_pages": {},
   "resumed_count": 0,
-  "updated_at": "2026-12-15T21:58:02+00:00"
+  "updated_at": "2026-12-16T13:39:05+00:00"
 }
